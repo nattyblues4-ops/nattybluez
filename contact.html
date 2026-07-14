@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Alex Rivera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+
+<div id="nav-root"></div>
+
+<div class="page-header">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h1>Hi, I'm Alex.</h1>
+    <p>A graphic and brand designer who believes the best-looking work is the work that actually solves the problem.</p>
+  </div>
+</div>
+
+<section style="padding-top:0;">
+  <div class="wrap two-col">
+    <div class="thumb reveal-scale" style="aspect-ratio:4/5;background:linear-gradient(135deg,#0071E3,#7B61FF);align-items:center;justify-content:center;">
+      <span class="thumb-label" style="font-size:16px;">Portrait — replace with your photo</span>
+    </div>
+    <div>
+      <div id="about-bio"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="wrap">
+    <div class="section-head left reveal">
+      <span class="eyebrow">Philosophy</span>
+      <h2>How I think about the work</h2>
+    </div>
+    <div class="grid grid-3 stagger" id="philosophy-grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head left reveal">
+      <span class="eyebrow">Process</span>
+      <h2>How a project usually goes</h2>
+    </div>
+    <div id="process-list"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center reveal">
+    <span class="eyebrow">Let's talk</span>
+    <h2 style="font-size:clamp(28px,5vw,46px);">Curious if I'm a fit for your project?</h2>
+    <a href="contact.html" class="btn btn-primary mt-32">Get in touch <span class="btn-arrow">→</span></a>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/partials.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('about-bio').innerHTML = SITE.aboutBio.map(p => `<p class="lead reveal" style="color:var(--ink);margin-bottom:18px;">${p}</p>`).join('');
+  document.getElementById('philosophy-grid').innerHTML = SITE.philosophy.map(item => `
+    <div class="card reveal"><h3 style="font-size:20px;margin-bottom:10px;">${item.title}</h3><p>${item.text}</p></div>
+  `).join('');
+  document.getElementById('process-list').innerHTML = SITE.process.map((step,i) => `
+    <div class="process-item reveal">
+      <div class="process-num">0${i+1}</div>
+      <div><h3 style="font-size:20px;margin-bottom:8px;">${step.title}</h3><p>${step.text}</p></div>
+    </div>
+  `).join('');
+  initReveal();
+});
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

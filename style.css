@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Alex Rivera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+
+<div id="nav-root"></div>
+
+<div class="page-header">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1>Let's start a project</h1>
+    <p>Tell me a bit about what you need — I reply within one business day.</p>
+  </div>
+</div>
+
+<section style="padding-top:0;">
+  <div class="wrap two-col" style="align-items:flex-start;">
+    <form id="contactForm" class="reveal">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required placeholder="Your full name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <label for="budget">Approximate budget</label>
+        <select id="budget" name="budget">
+          <option>Under $2,000</option>
+          <option>$2,000 – $5,000</option>
+          <option>$5,000 – $15,000</option>
+          <option>$15,000+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Project details</label>
+        <textarea id="message" name="message" required placeholder="What are you looking to design?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send message <span class="btn-arrow">→</span></button>
+      <p id="formNote" class="mt-16" style="font-size:13px;"></p>
+    </form>
+    <div class="reveal">
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:18px;">Other ways to reach me</h3>
+        <p><strong style="color:var(--ink);">Email</strong><br><a href="mailto:hello@alexrivera.design">hello@alexrivera.design</a></p>
+        <p class="mt-16"><strong style="color:var(--ink);">Phone</strong><br><a href="tel:+15550123456">+1 (555) 012-3456</a></p>
+        <p class="mt-16"><strong style="color:var(--ink);">Based in</strong><br>Los Angeles, CA — working worldwide</p>
+        <div class="social-row mt-24" id="contact-social"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/partials.js"></script>
+<script src="assets/js/pages.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const socialRoot = document.getElementById('contact-social');
+  if(socialRoot){
+    socialRoot.innerHTML = SITE.social.map(s => `<a href="${s.href}" style="color:var(--ink-soft);">${s.label}</a>`).join('');
+  }
+  const form = document.getElementById('contactForm');
+  const note = document.getElementById('formNote');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const budget = document.getElementById('budget').value;
+    const message = document.getElementById('message').value;
+    const subject = encodeURIComponent(`New project inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nBudget: ${budget}\n\n${message}`);
+    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    note.textContent = "Opening your email client to send this — thanks for reaching out!";
+  });
+});
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
